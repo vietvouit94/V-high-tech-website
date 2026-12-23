@@ -2,47 +2,40 @@
 
 ## Product intent & audience
 
-- **V Hight Tech** corporate website (operating since 2016, 7 skilled technicians) in Vietnamese.
-- Dual business model:
-  - **B2C service:** repair/replacement of Apple device components (iPhone, MacBook, iPad, etc.).
-  - **B2B supply:** providing tech equipment to schools, educational institutions, and businesses.
-- Website goals: build trust instantly (10 years' experience, 7 technicians are recurring trust signals), convert visits to calls/Zalo/bookings, and capture B2B quote requests.
-- Audience: Vietnamese Apple device owners (B2C) and school/business decision-makers (B2B).
+- **V Hight Tech** corporate website (operating since 2016, 7 technicians) in Vietnamese; Apple device repair (B2C) + tech equipment supply to education/business (B2B).
+- Goals: build trust instantly, convert to calls/Zalo/bookings, capture B2B quote requests.
+- Current state: two pages live (home, Giải pháp công nghệ giáo dục); pre-publish audit completed at user request.
 
 ## Brand personality & voice
 
-- Corporate Technology Premium: modern, elegant, professional, trustworthy.
-- Vietnamese-language content; tone conveys transparency, craftsmanship, and reliability (clear warranty, authentic parts, no cheap components).
-- CTAs emphasize action: "Đặt lịch sửa chữa", "Nhận báo giá B2B", hotline/Zalo.
+- Corporate Technology Premium: modern, elegant, trustworthy; Vietnamese content.
+- CTAs: "Đặt lịch sửa chữa", "Nhận báo giá B2B", hotline/Zalo.
+- User requires honest status reporting; no fake success messages.
 
 ## Visual design & UX direction
 
-- Apple Premium-inspired light theme (preferred over a dark variant): off-white/very light gray backgrounds, generous whitespace, subtle rounded corners, soft shadows, scroll-in reveal animations, animated count-up stats.
-- Color system:
-  - Deep navy (#0A1628): header, footer, headings
-  - Electric blue (#0B6CFF or #0066CC): primary actions
-  - Silver/neutral grays: card backgrounds, dividers
-  - Light teal as secondary accent; green for success states
-- Typography: modern sans-serif (Inter or Plus Jakarta Sans), max 3 weights.
-- Structure: pages for home, about, Apple repair services (by device type), B2B solutions (education, business), pricing, news/blog, contact.
-- Homepage sections: hero with real repair imagery + dual CTAs → stats strip (2016, 7 technicians, repairs count, satisfaction %) → two large service cards → 4-step process (receive → diagnose/quote → repair → warranty) → warranty commitments → client logos → testimonials carousel → final CTA → footer with embedded Google Map.
-- Menu: top thin bar (hotline, hours, address); main nav with dropdowns for Dịch vụ and Giải pháp B2B; prominent "Đặt lịch sửa chữa" button right; mobile: collapsed menu with always-visible call button.
-- Repair service pages: by device line, with description, duration, reference price, booking button; repair booking form (name, phone, device, issue, time slot). B2B quote form includes quantity and organization name.
-- Fully responsive; accessible readability prioritized.
+- Apple Premium-inspired light theme: off-white backgrounds, generous whitespace, rounded corners, soft shadows, scroll reveals, count-up stats.
+- Colors: deep navy (#0A1628) header/footer/headings; electric blue (#0B6CFF/#0066CC) primary; silver grays; light teal accent.
+- Modern sans-serif (Inter or Plus Jakarta Sans); fully responsive, ≥48px tap targets.
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React + TypeScript + Tailwind CSS (preinstalled); Lucide React icons; `@/` path alias per `.bolt/prompt` (global instructions live there).
-- No extra UI theme/icon libraries unless requested; user mentioned "Watermelon UI" — flagged as not a known library; pending user clarification (link or confirm it as a style guide to emulate via Tailwind).
-- Supabase for data: repair bookings, B2B quotes, pricing tables, testimonials; also used for admin authentication.
-- Admin panel (later phase): manage booking statuses (new → received → completed), respond to B2B quotes, edit prices/services/B2B products, moderate testimonials before display; admin-only access.
-- Phased plan approved flow: (1) foundation & layout, (2) home + static pages, (3) services & B2B pages, (4) forms + Supabase data, (5) admin panel. User must approve plan before any code changes.
-- Trust signals (since 2016, 7 technicians) to be surfaced across the site.
+- Stack: Vite + React + TS + Tailwind; Lucide icons; `@/` alias; global instructions in `.bolt/prompt` (no extra UI/icon libraries).
+- Supabase backend: `repair_requests` and `quote_requests` tables ready with hardened RLS — anonymous insert-only, no reads, no deletes, staff role via auth; security scan returned 0 warnings.
+- Sensitive info (CEO name, MST) removed from site per earlier request.
+- Pre-publish audit findings (user requires fix list before publish; publish only after user confirmation):
+  - **Critical:** quote form only simulates success — not wired to Supabase; data lost.
+  - **Critical:** Apple repair booking form not built; "Đặt lịch sửa chữa" buttons mid/bottom of homepage point to nonexistent anchor.
+  - Missing: admin panel `/admin` (login, list, filter, status updates — planned next phase).
+  - Footer links on Giải pháp page point to home-only anchors; no 404 page (silently renders home).
+  - SEO gaps: favicon, Open Graph image, canonical, robots.txt, sitemap, structured business data (LocalBusiness).
+  - Passed: build, page rendering, mobile review via code inspection, no serious security issues.
+- Domain guidance given: custom domain requires paid Bolt plan and prior publish; DNS via CNAME `www` + ALIAS/A for `@` → per Bolt instructions; up to 24h propagation.
 
 ## Open questions & assumptions
 
-- Clarify "Watermelon UI" — is it a library the user has a link for, or a style guide to replicate with Tailwind?
-- Light vs dark theme: light recommended, awaiting user confirmation.
-- No real business content yet: photos, client logos, testimonials, exact service prices, hotline, address, hours, Zalo — to be provided or placeholder-driven.
-- Assumed no e-commerce checkout needed (B2B is quote-based); confirm.
-- Admin scope and whether pricing is public or "final price after inspection" note suffices — pending user feedback.
+- Awaiting user approval to fix audit items 1–6 (forms → Supabase, booking form, admin panel, footer links, SEO, 404).
+- Clarify "Watermelon UI" (library vs style guide to emulate); light vs dark theme confirmation still pending.
+- Real content pending: photos, client logos, testimonials, prices, hotline, address, hours, Zalo.
+- No e-commerce checkout assumed (B2B is quote-based); admin scope/pricing visibility pending.
+- Where user bought (or will buy) domain, if they want registrar-specific DNS steps.
